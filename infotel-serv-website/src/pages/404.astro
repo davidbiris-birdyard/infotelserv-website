@@ -1,0 +1,23 @@
+---
+// Shown for any address that doesn't exist. The web server must serve dist/404.html with a
+// 404 status. Kept out of search results.
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Pagina nu există · Infotel Serv" description="Pagina căutată nu există pe site-ul Infotel Serv." noindex>
+<div class="nf" style="background: #141414; color: #FFFFFF">
+<div class="sec" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px 120px">
+<p style="margin: 0 0 16px; font-weight: 600; color: #C9C9CC">Eroarea 404</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6cqi, 82px); line-height: 1.04; font-weight: 750; font-stretch: 108%; letter-spacing: -0.03em">Pagina nu există.</h1>
+<p style="margin: 24px 0 0; max-width: 620px; font-size: clamp(19px, 1.8cqi, 23px); line-height: 1.4; color: #C9C9CC">Adresa poate fi scrisă greșit sau pagina a fost mutată. Pornește de la prima pagină sau spune-ne ce căutai.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 44px">
+<a class="cta" href="/" style="background: #9E1B1E; color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 600; padding: 18px 32px; border-radius: 4px">Mergi la prima pagină</a>
+<a class="nl" href="/#oferta" style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding: 10px 0; text-underline-offset: 6px">Contactează-ne</a>
+</div>
+</div>
+</div>
+</Layout>
+
+<style>
+/* The page is short: fill the screen above the footer (header and footer take about 290px). */
+.nf{min-height:calc(100svh - 290px)}
+</style>
