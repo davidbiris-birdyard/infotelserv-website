@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "infotel-serv-website", "run", "dev", "--", "--port", "4322"],
+      "port": 4322
+    },
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "infotel-serv-website", "run", "preview", "--", "--port", "4322"],
+      "port": 4322
+    },
+    {
+      "name": "prototype",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server", "prototype", "-p", "4323", "-a", "127.0.0.1", "-c-1"],
+      "port": 4323
+    }
+  ]
+}

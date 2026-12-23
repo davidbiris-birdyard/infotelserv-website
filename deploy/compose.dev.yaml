@@ -1,0 +1,21 @@
+name: infotel-serv-dev
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: site
+      POSTGRES_USER: site
+      POSTGRES_PASSWORD: site-dev        # local only, never reuse in production
+    ports:
+      - "127.0.0.1:5433:5432"            # reachable from your machine only
+    volumes:
+      - pgdata:/var/lib/postgresql       # data survives container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U site -d site"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
