@@ -1,0 +1,63 @@
+# Production settings. Secrets come only from the environment and have no
+# fallbacks: if one is missing or invalid, the backend refuses to start.
+#
+# Required:
+#   DB_URL, DB_USER, DB_PASSWORD
+#   TURNSTILE_SECRET     a real secret; Cloudflare's test secrets are rejected
+#   CONTACT_IP_SALT      at least 32 characters, e.g. `openssl rand -base64 32`
+#   CONTACT_FROM
+#   CONTACT_NOTIFY_TO    one or more addresses, separated by commas
+#   RESEND_API_KEY       notification emails are on by default
+#
+# Local development uses the "dev" profile (application-dev.yaml) instead:
+#   SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
+spring:
+  application:
+    name: infotel-serv
+  http:
+    clients:
+      connect-timeout: 5000
+      read-timeout: 5000
+
+  datasource:
+    url: "${DB_URL:}"
+    username: "${DB_USER:}"
+    password: "${DB_PASSWORD:}"
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  threads:
+    virtual:
+      enabled: true
+
+resend:
+  enabled: "${RESEND_ENABLED:true}"
+  api-key: "${RESEND_API_KEY:}"
+  base-url: "https://api.resend.com"
+
+quote:
+  ip-salt: "${CONTACT_IP_SALT:}"
+  from-address: "${CONTACT_FROM:}"
+  notify-to: "${CONTACT_NOTIFY_TO:}"
+
+turnstile:
+  secret: "${TURNSTILE_SECRET:}"
+  allow-test-secret: false
+
+server:
+  forward-headers-strategy: native
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health 

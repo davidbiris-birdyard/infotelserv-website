@@ -1,0 +1,29 @@
+# Development only: activate with SPRING_PROFILES_ACTIVE=dev. Never use in production.
+# These values match deploy/compose.dev.yaml and are public, so they protect nothing.
+spring:
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://localhost:5433/site}"
+    username: "${DB_USER:site}"
+    password: "${DB_PASSWORD:site-dev}"
+
+resend:
+  # Log notifications instead of emailing them.
+  enabled: "${RESEND_ENABLED:false}"
+
+quote:
+  ip-salt: "${CONTACT_IP_SALT:dev-only-salt-not-secret-do-not-use-in-production}"
+  from-address: "${CONTACT_FROM:noreply@example.com}"
+  notify-to: "${CONTACT_NOTIFY_TO:dev@example.com}"
+
+turnstile:
+  # Cloudflare's test secret that accepts every token.
+  secret: "${TURNSTILE_SECRET:1x0000000000000000000000000000000AA}"
+  allow-test-secret: true
+
+# Other ports than the BirdYard backend's, so both can run on one machine.
+server:
+  port: 8090
+
+management:
+  server:
+    port: 8091
