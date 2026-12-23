@@ -37,9 +37,13 @@ section[id]{scroll-margin-top:72px}
 
 /* ---- Additions to the prototype ---- */
 main:focus{outline:none}
+/* A white line inside the red focus ring, so it also stands out on the dark sections (WCAG 2.4.7). */
+a:focus-visible,button:focus-visible{box-shadow:0 0 0 2px #FFFFFF}
 /* Lets keyboard users jump past the menu (WCAG 2.4.1); visible only when focused. */
 .skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:#9E1B1E;color:#FFFFFF;font-weight:600;padding:12px 18px;border-radius:4px;text-decoration:none}.skip-link:focus{top:12px}.skip-link:hover{color:#FFFFFF}
 .cta:disabled{opacity:.65;cursor:progress!important}
 [aria-invalid="true"]{border-color:#9E1B1E!important;box-shadow:0 0 0 1px #9E1B1E}
 /* Turnstile stays out of the form's flow (so it leaves no gap) until it needs the visitor to act. */
 .cf-turnstile{position:absolute}.cf-turnstile[data-interactive]{position:static}
+/* The prototype's menu runs off the edge of 320px screens (also what 400% zoom gives): WCAG 1.4.10. */
+@container (max-width: 335px){.bar nav{gap:8px!important;font-size:13.5px!important}}

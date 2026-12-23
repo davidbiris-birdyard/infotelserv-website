@@ -13,7 +13,11 @@ if (video && button) {
   };
   const run = (play: boolean): void => {
     if (play) video.play().catch(() => showPlaying(false));
-    else video.pause();
+    else {
+      video.pause();
+      // Pausing before autoplay has started fires no event, so the button is updated here too.
+      showPlaying(false);
+    }
   };
 
   video.muted = true;

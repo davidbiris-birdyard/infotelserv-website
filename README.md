@@ -17,7 +17,7 @@ docker compose -f deploy/compose.dev.yaml up -d --wait
 ```
 
 ```powershell
-cd backend; $env:SPRING_PROFILES_ACTIVE='dev'; ./mvnw spring-boot:run
+cd backend; $env:SPRING_PROFILES_ACTIVE='dev'; .\mvnw.cmd spring-boot:run
 ```
 
 ```powershell
@@ -48,7 +48,7 @@ docker compose -f deploy/compose.dev.yaml exec db psql -U site -d site -c "selec
 ## Test and build
 
 ```powershell
-cd backend; ./mvnw test
+cd backend; .\mvnw.cmd test
 ```
 
 ```powershell
