@@ -1,4 +1,4 @@
-// All the content that changes: contacts, company details, projects and reviews.
+// All the content that changes: company details, projects and reviews. The two contacts are in contacts.ts.
 // Text in [square brackets] is a placeholder waiting for the real details (docs/before-launch.md).
 import type { ImageMetadata } from 'astro';
 import ansamblu from '../assets/media/ansamblu.jpg';
@@ -7,6 +7,7 @@ import casa from '../assets/media/casa.jpg';
 import hala from '../assets/media/hala.jpg';
 import hangar from '../assets/media/hangar.jpg';
 import parcare from '../assets/media/parcare.jpg';
+import { contacts } from './contacts';
 
 export interface Photo {
   image: ImageMetadata;
@@ -27,10 +28,7 @@ export const company = {
   responseTime: '[TERMEN DE RĂSPUNS]',
 };
 
-export const contacts = [
-  { name: 'Ihoș Dorel', role: 'Administrator', phone: '0745 191 933', tel: '+40745191933', email: 'ihosd@yahoo.com' },
-  { name: 'Ihoș Iarina', role: 'Marketing', phone: '0744 216 598', tel: '+40744216598', email: 'iarinaihos@gmail.com' },
-];
+export { contacts };
 
 // The first three are for companies, the last three residential. The links in Services.astro
 // ("Vezi lucrările pentru companii" / "rezidențiale") jump to the first slide of each group.
