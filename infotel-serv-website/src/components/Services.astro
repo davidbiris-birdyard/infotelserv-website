@@ -1,0 +1,40 @@
+---
+import DemoPhoto from './DemoPhoto.astro';
+import SectionTitle from './SectionTitle.astro';
+import usi from '../assets/media/usi.jpg';
+import bloc2 from '../assets/media/bloc2.jpg';
+import { firstCompanyProject, firstResidentialProject } from '../data/site';
+
+const cards = [
+  {
+    id: 'companii',
+    title: 'Companii',
+    photo: { image: usi, alt: 'Uși industriale secționale la o hală', position: 'center 60%', demo: true },
+    items: ['Hale, hangare și corturi industriale', 'Uși industriale', 'Parcări cu barieră', 'Control acces pentru birouri', 'Supraveghere video și rețele'],
+    link: 'Vezi lucrările pentru companii',
+    slide: firstCompanyProject,
+  },
+  {
+    id: 'rezidential',
+    title: 'Rezidențial',
+    photo: { image: bloc2, alt: 'Bloc de locuințe modern cu balcoane', position: 'center 60%', demo: true },
+    items: ['Porți automate', 'Uși de garaj', 'Interfoane și acces la scară', 'Parcări pentru locatari', 'Supraveghere video'],
+    link: 'Vezi lucrările rezidențiale',
+    slide: firstResidentialProject,
+  },
+];
+---
+<section aria-label="Ce facem" style="background: #F4F3F1">
+<div class="sec duo" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 80px 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+{cards.map((card) => (
+<article id={card.id} class="card">
+<DemoPhoto photo={card.photo} height={320} />
+<div>
+<SectionTitle>{card.title}</SectionTitle>
+<ul>{card.items.map((item) => <li>{item}</li>)}</ul>
+<a href="#lucrari" data-slide={card.slide} style="display: inline-block; padding: 10px 0; font-size: 18px; font-weight: 600; text-underline-offset: 6px">{card.link}</a>
+</div>
+</article>
+))}
+</div>
+</section>

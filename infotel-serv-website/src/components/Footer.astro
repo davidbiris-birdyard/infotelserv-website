@@ -1,0 +1,16 @@
+---
+import Logo from './Logo.astro';
+import { company, contacts } from '../data/site';
+---
+<footer style="background: #141414; color: #C9C9CC; border-top: 1px solid #3A3A3C">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 16px">
+<div><div style="display: flex; align-items: center; gap: 12px; color: #FFFFFF"><Logo width={30} height={31} /><span style="font-size: 18px; font-weight: 700; letter-spacing: 0.14em">INFOTEL <span style="font-weight: 500">SERV</span></span></div></div>
+<address style="font-style: normal">{company.legalName}, CUI {company.cui}<br>{company.address}<br>{contacts.map((c) => c.phone).join(' / ')}</address>
+<a class="nl" href={company.facebook} style="color: #FFFFFF; text-decoration: none">Facebook</a>
+<div style="flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 15px">
+<!-- Keep the video credit while hero.mp4 is used: its CC BY 4.0 licence requires it. -->
+<p style="margin: 0; color: #A8A6A1">Imagini demonstrative: Pexels. Video demonstrativ: Intel IoT DevKit, CC BY 4.0, editat.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px"><a class="nl" href="/confidentialitate/" style="color: #FFFFFF; text-decoration: none">Confidențialitate</a><a class="nl" href="/informatii-legale/" style="color: #FFFFFF; text-decoration: none">Informații legale</a></div>
+</div>
+</div>
+</footer>

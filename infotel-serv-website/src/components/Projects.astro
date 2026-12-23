@@ -1,0 +1,15 @@
+---
+import DemoPhoto from './DemoPhoto.astro';
+import SliderHeader from './SliderHeader.astro';
+import { projects } from '../data/site';
+---
+<section id="lucrari" style="background: #FFFFFF">
+<div class="sec" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box">
+<SliderHeader title="Lucrări finalizate" track="w-track" count={projects.length} previousLabel="Lucrarea anterioară" nextLabel="Lucrarea următoare" />
+<div class="track" id="w-track" tabindex="0" role="region" aria-label="Lucrări finalizate, slideshow" style="display: flex; gap: 24px; overflow-x: auto">
+{projects.map((project) => (
+<figure class="ws" style="flex: 0 0 84%; min-width: 0; margin: 0"><DemoPhoto photo={project.photo} height={540} /><figcaption style="margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px"><strong style="font-size: 24px; line-height: 1.25">{project.name}</strong><span style="font-size: 18px; color: #55534F">{project.details}</span></figcaption></figure>
+))}
+</div>
+</div>
+</section>

@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+interface Props {
+  // On the home page the menu scrolls within the page; elsewhere it leads back to it.
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const link = 'color: #141414; text-decoration: none; padding: 10px 0';
+---
+<header style="position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #DAD8D3; background: #FFFFFF">
+<div class="bar" style="max-width: 1280px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href={home ? '#acasa' : '/'} aria-label={home ? 'Infotel Serv, sus' : 'Infotel Serv, pagina principală'} style="display: flex; align-items: center; min-height: 44px; min-width: 44px"><Logo width={32} height={33} /></a>
+<nav aria-label="Meniu principal" style="display: flex; gap: 40px; font-size: 17px; font-weight: 600; white-space: nowrap">
+<a class="nl" href={`${base}#despre-noi`} style={link}>Despre noi</a>
+<a class="nl" href={`${base}#lucrari`} style={link}>Lucrări</a>
+<a class="nl" href={`${base}#recenzii`} style={link}>Recenzii<span class="lg"> clienți</span></a>
+<a class="nl" href={`${base}#oferta`} style={link}>Contact</a>
+</nav>
+</div>
+</header>

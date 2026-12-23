@@ -1,0 +1,12 @@
+---
+// The logo mark. Decorative by default; pass `label` where it stands on its own.
+interface Props {
+  width?: number;
+  height?: number;
+  label?: string;
+  // Plays the hero's opening-gate animation.
+  animated?: boolean;
+}
+const { width, height, label, animated = false } = Astro.props;
+---
+<svg width={width} height={height} viewBox="14 14 70 72" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}><rect x="14" y="14" width="34" height="72" fill="#A8A6A1"></rect><polygon class:list={[{ leaf: animated }]} points="54,14 84,24 84,76 54,86" fill="#9E1B1E"></polygon></svg>

@@ -1,0 +1,57 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { company, contacts, serviceOptions, timelineOptions } from '../data/site';
+
+// Cloudflare Turnstile site key. `astro dev` falls back to Cloudflare's test key, which always
+// passes; a production build refuses to run without a real key, so the form can't ship unprotected.
+const TEST_SITE_KEY = '1x00000000000000000000AA';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : undefined);
+if (!siteKey) {
+  throw new Error('PUBLIC_TURNSTILE_SITE_KEY must be set to build the site (see .env.example)');
+}
+
+const field = 'display: grid; gap: 6px; font-size: 16px; font-weight: 600';
+const control = 'width: 100%; box-sizing: border-box; padding: 13px 14px; border: 1px solid #8B8984; border-radius: 4px; background: #FFFFFF';
+---
+<section id="oferta" style="background: #141414; color: #FFFFFF">
+<div class="sec split frm" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; align-items: start">
+<div>
+<SectionTitle style="margin: 0 0 20px; text-wrap: balance">Solicită o ofertă</SectionTitle>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9C9CC">Spune-ne ce intrare ai și te sunăm ca să stabilim vizita. Dacă ai un plan sau poze, le poți trimite pe email.</p>
+<div style="display: grid; gap: 28px">
+{contacts.map((c) => (
+<div class="who"><h3>{c.name}</h3><p>{c.role}</p><a href={`tel:${c.tel}`} style="font-size: 24px; font-weight: 700">{c.phone}</a><a href={`mailto:${c.email}`}>{c.email}</a></div>
+))}
+</div>
+</div>
+<div style="background: #FFFFFF; color: #141414; padding: clamp(24px, 3.4cqi, 44px); border-radius: 4px">
+<!-- method="post": if the script fails to load, the visitor's details never end up in the address bar. -->
+<form id="oform" method="post" action="/api/quote" aria-label="Cerere de ofertă Infotel Serv" style="display: grid; gap: 22px">
+<!-- Honeypot: hidden from people and screen readers; bots that fill it are silently dropped by the backend. -->
+<div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"><label>Lasă acest câmp gol<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 600">Ce ai nevoie? Poți alege mai multe.</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+{serviceOptions.map((option, i) => (
+<label style="display: flex; align-items: center; gap: 9px; min-height: 44px; box-sizing: border-box; padding: 8px 14px; border: 1px solid #A8A6A1; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer"><input type="checkbox" name="services" id={`need-${i}`} value={option.value} style="width: 18px; height: 18px; margin: 0; accent-color: #9E1B1E">{option.label}</label>
+))}
+</div></fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px">
+<label style={field}>Nume<input id="f-name" name="name" required="required" maxlength="255" autocomplete="name" style={control}></label>
+<label style={field}>Telefon<input id="f-phone" name="phone" type="tel" required="required" maxlength="32" autocomplete="tel" style={control}></label>
+<label style={field}>Email<input id="f-email" name="email" type="email" required="required" maxlength="255" autocomplete="email" style={control}></label>
+<label style={field}>Localitatea lucrării<input id="f-city" name="city" required="required" maxlength="255" autocomplete="address-level2" style={control}></label>
+<label style={field}>Firmă (opțional)<input id="f-company" name="company" maxlength="255" autocomplete="organization" style={control}></label>
+<label style={field}>Când vrei să înceapă?<select id="f-timeline" name="timeline" style={control}>{timelineOptions.map((option) => <option value={option.value}>{option.label}</option>)}</select></label>
+</div>
+<label style={field}>Despre proiect<textarea id="f-idea" name="message" maxlength="5000" rows="4" placeholder="De exemplu: poartă culisantă de 4 m, curte în pantă" style={`${control}; resize: vertical`}></textarea></label>
+<!-- Consent wording pending lawyer review: docs/legal-review.md (F1). -->
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #3A3A3C"><input type="checkbox" id="f-consent" name="consent" required="required" style="width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: #9E1B1E"><span>Sunt de acord ca Infotel Serv să folosească datele de mai sus ca să îmi răspundă, conform <a href="/confidentialitate/">politicii de confidențialitate</a>.</span></label>
+<div class="cf-turnstile" data-sitekey={siteKey}></div>
+<p data-form-error role="alert" hidden style="margin: 0; padding: 12px 14px; border-left: 3px solid #9E1B1E; background: #FBEFEF; font-size: 16px; line-height: 1.45; color: #141414"></p>
+<button class="cta" type="submit" style="justify-self: start; min-height: 54px; padding: 15px 30px; border: 0; border-radius: 4px; background: #9E1B1E; color: #FFFFFF; font-size: 18px; font-weight: 600; cursor: pointer">Trimite cererea</button>
+</form>
+<div id="done" role="status" tabindex="-1" hidden style="padding: 40px 0"><h3 style="margin: 0 0 12px; font-size: 32px; line-height: 1.15; font-weight: 700">Am primit cererea.</h3><p style="margin: 0 0 24px; font-size: 19px; color: #3A3A3C">Te sunăm în {company.responseTime} ca să stabilim vizita.</p><button type="button" id="again" style="min-height: 48px; padding: 12px 20px; border: 1px solid #141414; border-radius: 4px; background: #FFFFFF; font-weight: 600; cursor: pointer">Trimite altă cerere</button></div>
+
+</div>
+</div>
+</section>

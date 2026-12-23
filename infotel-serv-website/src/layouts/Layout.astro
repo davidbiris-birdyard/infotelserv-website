@@ -1,0 +1,53 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+// Romanian text needs both files on every first view, so they are preloaded.
+import archivoLatin from '../assets/fonts/archivo-latin-wdth-normal.woff2?url';
+import archivoLatinExt from '../assets/fonts/archivo-latin-ext-wdth-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { structuredData } from '../data/site';
+
+interface Props {
+  title: string;
+  // Shown by search engines and link previews; about 150 characters.
+  description: string;
+  home?: boolean;
+  // Keeps the page out of search results (the 404 page).
+  noindex?: boolean;
+}
+const { title, description, home = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Infotel Serv">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{!noindex && <meta property="og:url" content={canonical}>}
+<meta property="og:locale" content="ro_RO">
+<link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={archivoLatinExt} as="font" type="font/woff2" crossorigin>
+{home && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+</head>
+<body>
+<div style="font-family: Archivo, sans-serif; font-size: 17px; line-height: 1.55; color: #141414; background: #FFFFFF; width: 100%; container-type: inline-size">
+<a class="skip-link" href="#continut">Sari la conținut</a>
+
+<Header home={home} />
+
+<main id="continut" tabindex="-1">
+<slot />
+</main>
+
+<Footer />
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+import SliderHeader from './SliderHeader.astro';
+import { reviews } from '../data/site';
+---
+<section id="recenzii" style="background: #F4F3F1">
+<div class="sec" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box">
+<SliderHeader title="Recenzii clienți" track="r-track" count={reviews.length} previousLabel="Recenzia anterioară" nextLabel="Recenzia următoare" />
+<div class="track" id="r-track" tabindex="0" role="region" aria-label="Recenzii clienți, slideshow" style="display: flex; gap: 24px; overflow-x: auto">
+{reviews.map((review) => (
+<figure style="flex: 0 0 100%; min-width: 0; margin: 0"><blockquote style="margin: 0 0 32px; max-width: 980px; font-size: clamp(24px, 2.6cqi, 36px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em">{review.quote}</blockquote><figcaption><strong style="display: block; font-size: 20px">{review.client}</strong><span style="font-size: 18px; color: #55534F">{review.details}</span></figcaption></figure>
+))}
+</div>
+</div>
+</section>

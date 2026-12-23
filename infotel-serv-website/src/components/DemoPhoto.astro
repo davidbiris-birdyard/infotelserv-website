@@ -1,0 +1,10 @@
+---
+// A cropped photo, with the "Poză demonstrativă" label while it isn't of a real project.
+import type { Photo } from '../data/site';
+interface Props {
+  photo: Photo;
+  height: number;
+}
+const { photo, height } = Astro.props;
+---
+<div class="ph" style={`position: relative; width: 100%; height: ${height}px; overflow: hidden`}><img loading="lazy" src={photo.image.src} alt={photo.alt} style={`display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${photo.position ?? 'center'}`}>{photo.demo && <span style="position: absolute; left: 0; bottom: 0; background: #FFFFFF; color: #141414; font-size: 15px; line-height: 1.2; font-weight: 600; padding: 8px 12px">Poză demonstrativă</span>}</div>
