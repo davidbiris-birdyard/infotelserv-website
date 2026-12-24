@@ -20,8 +20,9 @@ When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚ
 
 All of these go into `deploy/.env` on the server; `deploy/.env.example` explains each one.
 
-- **Cloudflare Turnstile**, for the domain: site key and secret.
-- **Resend**, with `mail.infotelserv.ro` verified (SPF, DKIM, DMARC): a key that can only send.
+- **Cloudflare Turnstile**: the widget exists and its site key is filled in; the secret is still needed.
+- **Resend**: `mail.infotelserv.ro` is verified (`deploy/dns-email-records.txt`). Still needed: a key that
+  can only send, used by the server alone.
 - **Who gets the requests**: `CONTACT_NOTIFY_TO=ihosd@yahoo.com,iarinaihos@gmail.com`
 - **Database** address, user and password, and a random `CONTACT_IP_SALT`.
 
