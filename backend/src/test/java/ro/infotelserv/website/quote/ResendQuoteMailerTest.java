@@ -1,5 +1,6 @@
 package ro.infotelserv.website.quote;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -7,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClient.Builder;
@@ -44,7 +47,7 @@ public class ResendQuoteMailerTest {
         server.expect(requestTo("https://api.resend.com/emails"))
         .andExpect(method(HttpMethod.POST))
         .andExpect(header("Authorization", "Bearer test-key"))
-        .andExpect(jsonPath("$.from").value("noreply@company.test"))
+        .andExpect(jsonPath("$.from").value("Infotel Serv <noreply@company.test>"))
         .andExpect(jsonPath("$.to[0]").value("dorel@company.test"))
         .andExpect(jsonPath("$.to[1]").value("iarina@company.test"))
         .andExpect(jsonPath("$.reply_to").value("joe@example.com"))
@@ -57,6 +60,25 @@ public class ResendQuoteMailerTest {
         .andExpect(jsonPath("$.text").value(containsString("Poartă de 4 m")))
         .andRespond(withSuccess("{\"id\":\"abc\"}", MediaType.APPLICATION_JSON));
 
+        resendQuoteMailer.send(quoteRequest);
+
+        server.verify();
+    }
+
+    @Test
+    public void testRequest_retryUsesTheSameIdempotencyKey()
+    {
+        ReflectionTestUtils.setField(quoteRequest, "id", 7L);
+        ReflectionTestUtils.setField(quoteRequest, "createdAt", Instant.ofEpochSecond(1_800_000_000L, 123_456_789));
+        String key = "quote-request/7/1800000000";
+
+        server.expect(ExpectedCount.twice(), requestTo("https://api.resend.com/emails"))
+        .andExpect(header("Idempotency-Key", key))
+        .andRespond(withSuccess("{\"id\":\"abc\"}", MediaType.APPLICATION_JSON));
+
+        resendQuoteMailer.send(quoteRequest);
+        // The database keeps microseconds, so a request loaded for a retry has a slightly different time.
+        ReflectionTestUtils.setField(quoteRequest, "createdAt", Instant.ofEpochSecond(1_800_000_000L, 123_456_000));
         resendQuoteMailer.send(quoteRequest);
 
         server.verify();

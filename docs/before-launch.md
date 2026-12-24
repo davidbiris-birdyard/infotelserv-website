@@ -21,7 +21,7 @@ When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚ
 All of these go into `deploy/.env` on the server; `deploy/.env.example` explains each one.
 
 - **Cloudflare Turnstile**, for the domain: site key and secret.
-- **Resend**, with the domain verified (SPF, DKIM, DMARC): API key and sender address.
+- **Resend**, with `mail.infotelserv.ro` verified (SPF, DKIM, DMARC): a key that can only send.
 - **Who gets the requests**: `CONTACT_NOTIFY_TO=ihosd@yahoo.com,iarinaihos@gmail.com`
 - **Database** address, user and password, and a random `CONTACT_IP_SALT`.
 

@@ -51,9 +51,10 @@ public class ResendQuoteMailer implements QuoteMailer {
             .post()
             .uri("/emails")
             .contentType(MediaType.APPLICATION_JSON)
+            .header("Idempotency-Key", idempotencyKey(quoteRequest))
             .body(
                 new SendEmailRequest(
-                quoteProperties.fromAddress(),
+                "Infotel Serv <%s>".formatted(quoteProperties.fromAddress()),
                 quoteProperties.notifyTo(),
                 quoteRequest.getEmail(),
                 // No personal data in the subject: it shows in notifications and mail logs.
@@ -86,6 +87,12 @@ public class ResendQuoteMailer implements QuoteMailer {
         {
             throw new MailDeliveryException("Resend rejected message " + quoteRequest.getId(), e);
         }
+    }
+
+    // Resend sends one email per key within 24 hours, so a retry after a timeout can't deliver twice.
+    // The time keeps keys apart when ids start again from 1 in a new database.
+    private static String idempotencyKey(QuoteRequest quoteRequest) {
+        return "quote-request/%d/%d".formatted(quoteRequest.getId(), quoteRequest.getCreatedAt().getEpochSecond());
     }
 
     private static String orDash(String value) {
