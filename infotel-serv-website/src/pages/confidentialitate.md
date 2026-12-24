@@ -46,7 +46,7 @@ Temeiul este interesul nostru legitim de a păstra formularul utilizabil și fer
 
 ### Când vizitezi site-ul
 
-Nu folosim instrumente de analiză, publicitate sau urmărire. Fonturile, imaginile și videoul sunt pe serverul nostru. Ca să îți afișeze paginile, serverele furnizorului de găzduire prelucrează adresa ta IP. Noi nu ținem un jurnal al vizitelor. [De confirmat: dacă furnizorul de găzduire păstrează adrese IP și cât timp.]
+Nu folosim instrumente de analiză, publicitate sau urmărire. Fonturile, imaginile și videoul sunt pe serverul nostru. Ca să îți afișeze paginile, serverul prelucrează adresa ta IP. Noi nu ținem un jurnal al vizitelor. Jurnalele de securitate ale serverului păstrează, cel mult 30 de zile, adresele IP ale conexiunilor blocate și ale încercărilor de conectare la administrarea serverului. Furnizorul de găzduire, Hetzner, poate analiza traficul din rețeaua sa pentru protecția împotriva atacurilor și a abuzurilor.
 
 ## Cookie-uri și tehnologii similare
 
@@ -67,7 +67,9 @@ Transmitem date autorităților publice doar când legea ne obligă.
 
 ## Transferuri în afara Uniunii Europene
 
-Furnizorii de mai sus din Statele Unite pot prelucra datele tale acolo. [De confirmat înainte de lansare, pentru fiecare furnizor: certificarea în Cadrul UE–SUA privind confidențialitatea datelor (art. 45 GDPR) sau clauzele contractuale standard (art. 46 GDPR).]
+Unii dintre furnizorii de mai sus pot prelucra datele tale în Statele Unite. Cloudflare, Inc., Plus Five Five, Inc. (Resend), Yahoo Inc. și Google LLC sunt certificate în Cadrul UE–SUA privind confidențialitatea datelor, recunoscut de Comisia Europeană printr-o decizie de adecvare (art. 45 GDPR). Poți verifica certificările în [lista oficială](https://www.dataprivacyframework.gov/list).
+
+Acordurile noastre cu Cloudflare și Resend includ și clauzele contractuale standard ale Comisiei Europene (art. 46 GDPR). Resend păstrează datele în Statele Unite.
 
 ## Cât timp păstrăm datele
 
@@ -76,6 +78,7 @@ Furnizorii de mai sus din Statele Unite pot prelucra datele tale acolo. [De conf
 | Cererea ta, datele de contact și adresa IP pseudonimizată | Se șterg automat la 12 luni după ce le primim |
 | Emailurile pe care le schimbăm cu tine | 12 luni, dacă nu ajungem la un contract pentru care avem nevoie de ele |
 | Copiile de siguranță ale bazei de date | Cel mult 30 de zile |
+| Adresele IP din jurnalele de securitate ale serverului | Cel mult 30 de zile |
 | Adresa IP folosită la limitarea cererilor | Doar în memorie, cel mult 10 minute de la ultima cerere |
 
 Dacă ajungem la un contract, păstrăm datele necesare pentru el și pentru obligațiile legale (de exemplu contabilitate și garanție) cât timp o cer acestea.

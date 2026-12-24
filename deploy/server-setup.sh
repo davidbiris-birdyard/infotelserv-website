@@ -78,6 +78,22 @@ ufw allow 80/tcp
 ufw allow 443
 ufw --force enable
 
+echo "== Logs kept for at most 30 days"
+# They hold the addresses of blocked connections and sign-in attempts. The privacy policy promises this.
+mkdir -p /etc/systemd/journald.conf.d
+cat > /etc/systemd/journald.conf.d/infotel-serv.conf <<'EOF'
+[Journal]
+MaxFileSec=1week
+MaxRetentionSec=3week
+EOF
+systemctl restart systemd-journald
+# Weekly files, the current one and 3 older ones: 28 days.
+for name in rsyslog ufw wtmp btmp; do
+  [ -f "/etc/logrotate.d/$name" ] || continue
+  sed -i -E 's/^([[:space:]]*)(daily|weekly|monthly)$/\1weekly/; s/^([[:space:]]*)rotate [0-9]+$/\1rotate 3/; /^[[:space:]]*minsize /d' "/etc/logrotate.d/$name"
+done
+logrotate --debug /etc/logrotate.conf > /dev/null 2>&1
+
 echo "== Nightly database backup"
 cat > /etc/systemd/system/infotel-serv-backup.service <<'EOF'
 [Unit]

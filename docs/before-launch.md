@@ -23,8 +23,8 @@ The rest of that file is filled in already or generated on the server.
 
 ## Legal
 
-- A lawyer reviews the texts in `docs/legal-review.md`.
-- Data processing agreements with Cloudflare, Resend and the hosting provider.
+- A lawyer confirms the two texts added to the privacy policy after the review (`docs/legal-review.md`).
+- Data processing agreements accepted with Cloudflare, Resend and Hetzner: the privacy policy relies on them.
 
 ## Hosting
 
@@ -40,6 +40,3 @@ The production setup is ready (`deploy/`, see the README) and tested on every pu
   real request and check that it arrives in both inboxes. At launch, change it to `ROBOTS=all` in `.env`
   and deploy again.
 - An uptime check that alerts someone.
-- The privacy policy still asks whether Hetzner itself keeps visitors' IP addresses, and for how long:
-  its data privacy FAQ doesn't say for cloud servers. Our own setup keeps no access log, and its error
-  log leaves out visitors' addresses.
