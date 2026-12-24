@@ -72,5 +72,10 @@ jobs:
           docker build --label "$source" --tag "$IMAGES/backend:$GITHUB_SHA" backend
           docker build --label "$source" --tag "$IMAGES/web:$GITHUB_SHA" \
             --build-arg SITE_URL --build-arg PUBLIC_TURNSTILE_SITE_KEY infotel-serv-website
-          docker push "$IMAGES/backend:$GITHUB_SHA"
-          docker push "$IMAGES/web:$GITHUB_SHA"
+          # GitHub refused the very first upload of each new image ("denied") and took the second.
+          push() {
+            for wait in 10 30; do docker push "$1" && return; sleep "$wait"; done
+            docker push "$1"
+          }
+          push "$IMAGES/backend:$GITHUB_SHA"
+          push "$IMAGES/web:$GITHUB_SHA"
