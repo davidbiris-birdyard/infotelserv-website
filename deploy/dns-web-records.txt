@@ -1,0 +1,11 @@
+; Web DNS records for infotelserv.ro: they point the domain and www to the Hetzner server.
+;
+; To add them: Cloudflare > infotelserv.ro > DNS > Records > Import and Export > Import.
+; Leave "Proxy imported DNS records" off: Cloudflare's proxy would see all visitor traffic, which the
+; privacy policy doesn't mention.
+$ORIGIN infotelserv.ro.
+$TTL 300
+@ IN A 77.42.43.18
+@ IN AAAA 2a01:4f9:c015:2851::1
+www IN A 77.42.43.18
+www IN AAAA 2a01:4f9:c015:2851::1

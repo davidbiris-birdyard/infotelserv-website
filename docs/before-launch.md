@@ -34,9 +34,10 @@ The rest of that file is filled in already or generated on the server.
 
 The production setup is ready (`deploy/`, see the README) and tested on every push. Still to do:
 
-- The server: Hetzner CPX02 in the EU, Ubuntu 24.04, with Hetzner's backups on. Then the README's steps
-  for a new server.
-- DNS records for `infotelserv.ro` and `www`, pointing to the server (A, and AAAA if it has IPv6). The
+- The server exists: Hetzner CPX02 in Helsinki, Ubuntu 24.04, `77.42.43.18`, without Hetzner's backups.
+  The nightly database copies are on that same server, so if it is lost, only the notification emails
+  still have the requests.
+- DNS records for `infotelserv.ro` and `www`: import `deploy/dns-web-records.txt` in Cloudflare. The
   domain is registered at RoTLD and its DNS is at Cloudflare. Keep these records on "DNS only":
   Cloudflare's proxy would see all visitor traffic, which the privacy policy doesn't mention.
 - RoTLD still has to verify the domain owner's details ("Validare date").
