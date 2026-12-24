@@ -10,8 +10,8 @@ const proxy = { '/api': { target: backend, changeOrigin: true } };
 
 export default defineConfig({
   // Public address, used for canonical links, the sitemap and robots.txt. The production build
-  // gets it from SITE_DOMAIN in deploy/.env. ".example" is a reserved name that nobody can own.
-  site: process.env.SITE_URL ?? 'https://infotelserv.example',
+  // gets it from SITE_DOMAIN in deploy/.env.
+  site: process.env.SITE_URL ?? 'https://infotelserv.ro',
   vite: {
     server: { proxy },
     preview: { proxy },

@@ -13,7 +13,6 @@ What is still missing before the site can go live.
 | Photos for the "Companii" and "Rezidențial" cards | `src/components/Services.astro` |
 | Facebook page address (it currently opens facebook.com itself) | `facebook` in `src/data/site.ts` |
 | Confirmation of "20+ ani", "400+ lucrări" and "100% lucrări cu garanție" | `src/components/Hero.astro` |
-| The domain | `SITE_DOMAIN` in `deploy/.env` on the server |
 
 When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚa-zăâîșț. ,:]+\]" -- infotel-serv-website/src/data infotel-serv-website/src/pages/*.md`
 
@@ -40,7 +39,10 @@ a provider is chosen:
   and automatic security updates.
 - A Postgres database that the internet can't reach, with TLS, and backups kept for at most 30 days,
   as the privacy policy says.
-- DNS for the domain and for `www`, pointing to the server (A, and AAAA if it has IPv6).
+- DNS for `infotelserv.ro` (registered at RoTLD on 24 December 2026, no nameservers yet): choose a DNS
+  provider and enter its nameservers at RoTLD. Then point the domain and `www` to the server (A, and
+  AAAA if it has IPv6). With Cloudflare, keep these records on "DNS only": its proxy would see all
+  visitor traffic, which the privacy policy doesn't mention.
 - A first run that search engines can't see, then one real request that arrives in both inboxes.
 - An uptime check that alerts someone.
 - Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
