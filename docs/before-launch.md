@@ -39,10 +39,10 @@ a provider is chosen:
   and automatic security updates.
 - A Postgres database that the internet can't reach, with TLS, and backups kept for at most 30 days,
   as the privacy policy says.
-- DNS for `infotelserv.ro` (registered at RoTLD on 24 December 2026, no nameservers yet): choose a DNS
-  provider and enter its nameservers at RoTLD. Then point the domain and `www` to the server (A, and
-  AAAA if it has IPv6). With Cloudflare, keep these records on "DNS only": its proxy would see all
-  visitor traffic, which the privacy policy doesn't mention.
+- DNS records for `infotelserv.ro` and `www`, pointing to the server (A, and AAAA if it has IPv6). The
+  domain is registered at RoTLD and its DNS is at Cloudflare. Keep these records on "DNS only":
+  Cloudflare's proxy would see all visitor traffic, which the privacy policy doesn't mention.
+- RoTLD still has to verify the domain owner's details ("Validare date").
 - A first run that search engines can't see, then one real request that arrives in both inboxes.
 - An uptime check that alerts someone.
 - Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
