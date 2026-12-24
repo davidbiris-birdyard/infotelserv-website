@@ -21,9 +21,8 @@ When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚ
 These go into `/opt/infotel-serv/deploy/.env` on the server; `deploy/.env.example` explains each one.
 The rest of that file is filled in already or generated on the server.
 
-- **Cloudflare Turnstile**: the widget exists and its site key is in `ci.yml`; the secret is still needed.
-- **Resend**: `mail.infotelserv.ro` is verified (`deploy/dns-email-records.txt`). Still needed: a key that
-  can only send, used by the server alone.
+- **Cloudflare Turnstile** and **Resend** (`mail.infotelserv.ro`): done, both keys are on the server.
+- Delete the full-access Resend key that was used for the setup.
 
 ## Legal
 
@@ -37,12 +36,12 @@ The production setup is ready (`deploy/`, see the README) and tested on every pu
 - The server exists: Hetzner CPX02 in Helsinki, Ubuntu 24.04, `77.42.43.18`, without Hetzner's backups.
   The nightly database copies are on that same server, so if it is lost, only the notification emails
   still have the requests.
-- DNS records for `infotelserv.ro` and `www`: import `deploy/dns-web-records.txt` in Cloudflare. The
-  domain is registered at RoTLD and its DNS is at Cloudflare. Keep these records on "DNS only":
-  Cloudflare's proxy would see all visitor traffic, which the privacy policy doesn't mention.
+- DNS is done (`deploy/dns-web-records.txt`, `deploy/dns-email-records.txt`). Keep the web records on
+  "DNS only": Cloudflare's proxy would see all visitor traffic, which the privacy policy doesn't mention.
 - RoTLD still has to verify the domain owner's details ("Validare date").
-- A first run with `ROBOTS=noindex`, which keeps search engines away, and one real request that arrives
-  in both inboxes. At launch, change it to `ROBOTS=all` and deploy again.
+- The site runs at https://infotelserv.ro with `ROBOTS=noindex`, which keeps search engines away. Send one
+  real request and check that it arrives in both inboxes. At launch, change it to `ROBOTS=all` in `.env`
+  and deploy again.
 - An uptime check that alerts someone.
 - Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
   log leaves out visitors' addresses; the provider's own logs still need checking.
