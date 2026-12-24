@@ -1,4 +1,5 @@
-# Tests every push to main and every pull request. Nothing is deployed from here yet.
+# Tests every push to main and every pull request. When main passes, its images are published for
+# deploy/deploy.sh, which puts them on the server.
 name: CI
 
 on:
@@ -42,3 +43,34 @@ jobs:
           persist-credentials: false
       # Builds the website and both images, starts them, and checks them from the outside.
       - run: bash deploy/smoke-test.sh
+
+  publish:
+    name: Publish images
+    needs: [backend, setup]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGES: ghcr.io/${{ github.repository }}
+      # Both end up in the public pages, so neither is a secret.
+      SITE_URL: https://infotelserv.ro
+      PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAG_pTMn0qnu4fBwG
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Sign in to GitHub's image registry
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Build and publish
+        run: |
+          source="org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY"
+          docker build --label "$source" --tag "$IMAGES/backend:$GITHUB_SHA" backend
+          docker build --label "$source" --tag "$IMAGES/web:$GITHUB_SHA" \
+            --build-arg SITE_URL --build-arg PUBLIC_TURNSTILE_SITE_KEY infotel-serv-website
+          docker push "$IMAGES/backend:$GITHUB_SHA"
+          docker push "$IMAGES/web:$GITHUB_SHA"

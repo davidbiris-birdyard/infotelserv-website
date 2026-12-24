@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds and starts the production setup on this machine with a throwaway database, checks it from
-# the outside, and removes it again. Needs Docker. Used by CI and by hand:
+# Builds and starts the production setup on this machine with throwaway data, checks it from the
+# outside, and removes it again. Needs Docker. Used by CI and by hand:
 #
 #   bash deploy/smoke-test.sh          (KEEP=1 leaves it running at http://localhost:4380)
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 
 SITE=http://localhost:4380
 compose() {
@@ -59,6 +59,7 @@ for path in / /nu-exista /api/quote; do
   check "$path has HSTS" "max-age=31536000" "$(header strict-transport-security "$SITE$path")"
   check "$path has nosniff" nosniff "$(header x-content-type-options "$SITE$path")"
   check "$path hides the server name" "" "$(header server "$SITE$path")"
+  check "$path can be kept out of search engines" noindex "$(header x-robots-tag "$SITE$path")"
 done
 
 echo "Quote form"
@@ -81,6 +82,18 @@ check "only the web server publishes ports" web \
   "$(compose ps --format '{{.Service}} {{.Ports}}' | grep -- '->' | cut -d' ' -f1 | sort -u | tr '\n' ' ' | sed 's/ $//')"
 check "the health check is not reachable through the site" 404 "$(status $SITE/actuator/health)"
 check "the backend does not run as root" app "$(compose exec -T backend whoami | tr -d '\r')"
+check "the web server cannot reach the database" no \
+  "$(compose exec -T web nc -w 2 db 5432 </dev/null >/dev/null 2>&1 && echo yes || echo no)"
+
+echo "Database"
+compose up -d --force-recreate --wait db >/dev/null 2>&1
+rows=$(sql 'select count(*) from quote_request')
+check "requests survive a new database container" yes "$([ "${rows:-0}" -gt 0 ] && echo yes || echo no)"
+BACKUP_DIR="$work" DB_CONTAINER="$(compose ps -q db)" bash backup.sh
+compose exec -T db createdb -U site restored
+compose exec -T db pg_restore -U site -d restored < "$(ls "$work"/site-*.dump)"
+check "a backup can be restored" "$rows" \
+  "$(compose exec -T db psql -U site -d restored -tAc 'select count(*) from quote_request' | tr -d '\r')"
 
 echo "Backend stopped"
 compose stop backend >/dev/null 2>&1
@@ -88,10 +101,11 @@ check "the pages still work" 200 "$(status $SITE/)"
 check "the form gets an error, not a page" 502 "$(post_quote "$work/valid.json")"
 check "the error log has no visitor address or browser" 0 \
   "$(compose logs web 2>&1 | grep -cE 'remote_ip|client_ip|User-Agent')"
-check "the error is still logged" yes "$(compose logs web 2>&1 | grep -q '"status":502' && echo yes || echo no)"
+check "the error is still logged" yes \
+  "$([ "$(compose logs web 2>&1 | grep -c '"status":502')" -gt 0 ] && echo yes || echo no)"
 
 echo "HTTPS"
-SITE_SCHEME= compose up -d --no-deps web >/dev/null 2>&1
+SITE_SCHEME="" compose up -d --no-deps web >/dev/null 2>&1
 https() { status -k --resolve localhost:4343:127.0.0.1 "$@"; }
 for _ in $(seq 1 20); do [ "$(https https://localhost:4343/)" = 200 ] && break; sleep 1; done
 check "the site answers over HTTPS" 200 "$(https https://localhost:4343/)"

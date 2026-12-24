@@ -18,13 +18,12 @@ When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚ
 
 ## Accounts and settings
 
-All of these go into `deploy/.env` on the server; `deploy/.env.example` explains each one.
+These go into `/opt/infotel-serv/deploy/.env` on the server; `deploy/.env.example` explains each one.
+The rest of that file is filled in already or generated on the server.
 
-- **Cloudflare Turnstile**: the widget exists and its site key is filled in; the secret is still needed.
+- **Cloudflare Turnstile**: the widget exists and its site key is in `ci.yml`; the secret is still needed.
 - **Resend**: `mail.infotelserv.ro` is verified (`deploy/dns-email-records.txt`). Still needed: a key that
   can only send, used by the server alone.
-- **Who gets the requests**: `CONTACT_NOTIFY_TO=ihosd@yahoo.com,iarinaihos@gmail.com`
-- **Database** address, user and password, and a random `CONTACT_IP_SALT`.
 
 ## Legal
 
@@ -33,18 +32,16 @@ All of these go into `deploy/.env` on the server; `deploy/.env.example` explains
 
 ## Hosting
 
-The production setup is ready (`deploy/`, see the README) and tested on every push. Still to do, once
-a provider is chosen:
+The production setup is ready (`deploy/`, see the README) and tested on every push. Still to do:
 
-- An EU server with Docker, open to the internet on ports 80 and 443 only, plus SSH with keys only
-  and automatic security updates.
-- A Postgres database that the internet can't reach, with TLS, and backups kept for at most 30 days,
-  as the privacy policy says.
+- The server: Hetzner CPX02 in the EU, Ubuntu 24.04, with Hetzner's backups on. Then the README's steps
+  for a new server.
 - DNS records for `infotelserv.ro` and `www`, pointing to the server (A, and AAAA if it has IPv6). The
   domain is registered at RoTLD and its DNS is at Cloudflare. Keep these records on "DNS only":
   Cloudflare's proxy would see all visitor traffic, which the privacy policy doesn't mention.
 - RoTLD still has to verify the domain owner's details ("Validare date").
-- A first run that search engines can't see, then one real request that arrives in both inboxes.
+- A first run with `ROBOTS=noindex`, which keeps search engines away, and one real request that arrives
+  in both inboxes. At launch, change it to `ROBOTS=all` and deploy again.
 - An uptime check that alerts someone.
 - Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
   log leaves out visitors' addresses; the provider's own logs still need checking.

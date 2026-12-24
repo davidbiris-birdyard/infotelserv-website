@@ -3,6 +3,7 @@
 # SITE_DOMAIN  the domain, without www
 # SITE_SCHEME  empty in production: Caddy then gets a certificate and redirects HTTP to HTTPS.
 #              "http://" turns HTTPS off, for local tests only.
+# ROBOTS       "noindex" keeps the site out of search engines; "all" by default
 {
 	# No access log is kept. Error entries drop everything that identifies a visitor.
 	log default {
@@ -37,6 +38,7 @@
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
+		X-Robots-Tag "{$ROBOTS:all}"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		Cross-Origin-Opener-Policy "same-origin"

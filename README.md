@@ -64,22 +64,46 @@ every pull request (`.github/workflows/ci.yml`). Dependabot proposes updates wee
 
 ## Production
 
-`deploy/compose.prod.yaml` runs two containers: Caddy, which serves the site over HTTPS and forwards
-`/api` to the backend, and the backend itself. Only Caddy is reachable from outside. The database is
-separate: `DB_URL` points to it.
+`deploy/compose.prod.yaml` runs three containers, sized for a server with 1 GB of memory: Caddy, which
+serves the site over HTTPS and forwards `/api` to the backend, the backend, and Postgres. Only Caddy
+is reachable from outside. GitHub builds the images after the tests pass on `main`.
 
-On a server with Docker, with DNS already pointing to it:
+### A new server (once)
+
+It needs Ubuntu 24.04, an SSH key for `root`, and DNS for the domain and `www` pointing to it. In Git
+Bash, from this folder:
 
 ```bash
-cp deploy/.env.example deploy/.env    # then fill it in
-chmod 600 deploy/.env
-docker compose --env-file deploy/.env -f deploy/compose.prod.yaml up -d --build
+ssh root@SERVER 'bash -s' < deploy/server-setup.sh
 ```
 
-The last command also updates a running site after `git pull`. Caddy gets and renews the HTTPS
-certificate by itself.
+This installs Docker, the firewall, swap, automatic security updates and a nightly database backup,
+and turns off SSH passwords. Next, let the server download the images. Create a
+[classic token](https://github.com/settings/tokens/new?scopes=read:packages&description=infotelserv-server)
+that can only read packages, and enter it on the server when this asks for a password:
 
-To test the same setup on your own machine, with a throwaway database and test keys (Git Bash):
+```bash
+ssh -t root@SERVER docker login ghcr.io -u davidbiris-birdyard
+```
+
+### Deploying
+
+```bash
+bash deploy/deploy.sh root@SERVER            # the latest version of main
+bash deploy/deploy.sh root@SERVER COMMIT     # another version, for example to go back
+```
+
+The first time, it creates `/opt/infotel-serv/deploy/.env` on the server and says which settings to
+fill in there. A new version stops the form for up to a minute while the backend restarts.
+
+### Backups
+
+The server saves the database every night in `/var/backups/infotel-serv` and keeps 7 copies.
+`deploy/backup.sh` explains how to restore one.
+
+### Testing the setup
+
+On your own machine, with throwaway data and test keys (Git Bash, with Docker running):
 
 ```bash
 bash deploy/smoke-test.sh
