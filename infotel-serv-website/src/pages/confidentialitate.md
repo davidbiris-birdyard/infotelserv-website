@@ -3,7 +3,7 @@ layout: ../layouts/LegalPage.astro
 title: Politica de confidențialitate
 description: Ce date personale primește Infotel Serv prin acest site, cum le folosim, cât timp le păstrăm și ce drepturi ai conform GDPR.
 updated: 24 decembrie 2026
-pendingReview: true
+pendingReview: false
 ---
 
 Această politică explică ce date personale primim prin site, de ce, cât timp le păstrăm și ce drepturi ai. Primim doar ce ne trimiți prin formularul de ofertă și ce este necesar ca formularul să fie ferit de spam.

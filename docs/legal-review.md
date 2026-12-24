@@ -6,8 +6,8 @@ at the top of the file, which removes the "Proiect" note.
 | ID | Text | Where | Status |
 |---|---|---|---|
 | F1 | Consent checkbox | `infotel-serv-website/src/components/QuoteForm.astro` | Pending |
-| P1 | Privacy policy, including cookies | `infotel-serv-website/src/pages/confidentialitate.md` | Drafted, pending |
-| N1 | Legal notice | `infotel-serv-website/src/pages/informatii-legale.md` | Drafted, pending |
+| P1 | Privacy policy, including cookies | `infotel-serv-website/src/pages/confidentialitate.md` | Verified, as confirmed by the owner on 24 December 2026. Two notes in [brackets] are still open |
+| N1 | Legal notice | `infotel-serv-website/src/pages/informatii-legale.md` | Verified, as confirmed by the owner on 24 December 2026. The share capital is still missing |
 
 ## F1
 

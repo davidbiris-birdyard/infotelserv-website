@@ -3,7 +3,7 @@ layout: ../layouts/LegalPage.astro
 title: Informații legale
 description: Datele de identificare ale firmei care administrează site-ul Infotel Serv și condițiile de folosire a conținutului.
 updated: 24 decembrie 2026
-pendingReview: true
+pendingReview: false
 ---
 
 Acest site este administrat de INFOTEL SERV S.R.L., cu numele comercial Infotel Serv.
