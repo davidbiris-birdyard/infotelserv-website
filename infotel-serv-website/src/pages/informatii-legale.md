@@ -28,4 +28,4 @@ Modul în care folosim datele personale și drepturile tale sunt explicate în [
 
 Conținutul site-ului prezintă în general firma Infotel Serv și serviciile ei. O cerere trimisă prin formular nu este o comandă și nu obligă nicio parte: prețul și termenul se stabilesc prin oferta primită după vizită.
 
-Dacă nu se menționează altfel, textele și grafica aparțin INFOTEL SERV S.R.L.. Fotografiile marcate „Poză demonstrativă” provin de pe Pexels și nu arată lucrările noastre. Videoul de pe prima pagină este realizat de Intel IoT DevKit, este folosit sub licența [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ro) și a fost editat. Fontul Archivo este folosit sub licența SIL Open Font License 1.1.
+Dacă nu se menționează altfel, textele și grafica aparțin INFOTEL SERV S.R.L. Fotografiile marcate „Poză demonstrativă” provin de pe Pexels și nu arată lucrările noastre. Videoul de pe prima pagină este realizat de Intel IoT DevKit, este folosit sub licența [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ro) și a fost editat. Fontul Archivo este folosit sub licența SIL Open Font License 1.1.
