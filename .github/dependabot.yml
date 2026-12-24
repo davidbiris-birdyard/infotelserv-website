@@ -1,0 +1,22 @@
+# Weekly pull requests for updates, one per area. CI tests each of them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /infotel-serv-website
+    schedule: { interval: weekly }
+    groups: { website: { patterns: ["*"] } }
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: { interval: weekly }
+    groups: { backend: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directories: [/infotel-serv-website, /backend]
+    schedule: { interval: weekly }
+    groups: { images: { patterns: ["*"] } }
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }
