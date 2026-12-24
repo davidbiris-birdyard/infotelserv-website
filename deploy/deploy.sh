@@ -35,8 +35,9 @@ compose() { docker compose --env-file .env --env-file "$release" -f compose.prod
 release=release.new.env
 echo "IMAGE_TAG=$1" > "$release"
 if ! compose pull --quiet --policy missing; then
-  echo "The images could not be downloaded, and the running site was not touched. Either GitHub is"
-  echo "still testing this version, or the server is not signed in: docker login ghcr.io"
+  echo "The images could not be downloaded (the reason is above). The running site was not touched."
+  echo "Usually GitHub has not finished testing this version, or the server is not signed in:"
+  echo "  docker login ghcr.io -u davidbiris-birdyard"
   exit 1
 fi
 
