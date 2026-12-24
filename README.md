@@ -78,9 +78,11 @@ ssh root@SERVER 'bash -s' < deploy/server-setup.sh
 ```
 
 This installs Docker, the firewall, swap, automatic security updates and a nightly database backup,
-and turns off SSH passwords. Next, let the server download the images. Create a
-[classic token](https://github.com/settings/tokens/new?scopes=read:packages&description=infotelserv-server)
-that can only read packages, and enter it on the server when this asks for a password:
+and turns off SSH passwords.
+
+The published images are public, so the server needs no GitHub sign-in. If they are ever made private,
+create a [classic token](https://github.com/settings/tokens/new?scopes=read:packages&description=infotelserv-server)
+that can only read packages, and enter it when this asks for a password:
 
 ```bash
 ssh -t root@SERVER docker login ghcr.io -u davidbiris-birdyard
