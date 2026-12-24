@@ -2,7 +2,7 @@
 layout: ../layouts/LegalPage.astro
 title: Politica de confidențialitate
 description: Ce date personale primește Infotel Serv prin acest site, cum le folosim, cât timp le păstrăm și ce drepturi ai conform GDPR.
-updated: 23 decembrie 2026
+updated: 24 decembrie 2026
 pendingReview: true
 ---
 
@@ -10,13 +10,13 @@ Această politică explică ce date personale primim prin site, de ce, cât timp
 
 ## Cine suntem
 
-[DENUMIRE JURIDICĂ] („Infotel Serv”, „noi”) este operatorul datelor personale descrise aici.
+INFOTEL SERV S.R.L. („Infotel Serv”, „noi”) este operatorul datelor personale descrise aici.
 
 <table>
 <tbody>
-<tr><th scope="row">Sediul social</th><td>[ADRESĂ, ORAȘ, JUDEȚ]</td></tr>
-<tr><th scope="row">Număr la Registrul Comerțului</th><td>[NR. REGISTRUL COMERȚULUI]</td></tr>
-<tr><th scope="row">CUI</th><td>[CUI]</td></tr>
+<tr><th scope="row">Sediul social</th><td>Sat Măeriște nr. 259, comuna Măeriște, județul Sălaj, 457235</td></tr>
+<tr><th scope="row">Număr la Registrul Comerțului</th><td>J31/687/2023</td></tr>
+<tr><th scope="row">CUI</th><td>49308446</td></tr>
 <tr><th scope="row">Telefon</th><td><a href="tel:+40745191933">0745 191 933</a></td></tr>
 <tr><th scope="row">Email</th><td><a href="mailto:ihosd@yahoo.com">ihosd@yahoo.com</a></td></tr>
 </tbody>
@@ -46,7 +46,7 @@ Temeiul este interesul nostru legitim de a păstra formularul utilizabil și fer
 
 ### Când vizitezi site-ul
 
-Nu folosim instrumente de analiză, publicitate sau urmărire. Fonturile, imaginile și videoul sunt pe serverul nostru. Ca să îți afișeze paginile, serverele furnizorului de găzduire prelucrează adresa ta IP. [De confirmat la alegerea găzduirii: dacă jurnalele serverului păstrează adrese IP și cât timp.]
+Nu folosim instrumente de analiză, publicitate sau urmărire. Fonturile, imaginile și videoul sunt pe serverul nostru. Ca să îți afișeze paginile, serverele furnizorului de găzduire prelucrează adresa ta IP. Noi nu ținem un jurnal al vizitelor. [De confirmat: dacă furnizorul de găzduire păstrează adrese IP și cât timp.]
 
 ## Cookie-uri și tehnologii similare
 
@@ -60,7 +60,7 @@ Nu vindem datele tale și nu le transmitem pentru marketing. Folosim următorii 
 
 - **Cloudflare, Inc.** (Statele Unite) face verificarea anti-spam. Cloudflare folosește informațiile și ca operator independent, pentru a-și îmbunătăți detectarea programelor automate, conform [anexei de confidențialitate Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/).
 - **Resend** (Statele Unite) livrează emailul prin care aflăm de cererea ta. Emailul conține ce ai scris în formular.
-- **[Furnizorul de găzduire: de confirmat]** găzduiește site-ul și baza de date în care se salvează cererile.
+- **Hetzner Online GmbH** (Germania) găzduiește site-ul și baza de date în care se salvează cererile, pe un server din Helsinki, Finlanda.
 - **Yahoo și Google** găzduiesc căsuțele de email în care primim cererile și îți răspundem.
 
 Transmitem date autorităților publice doar când legea ne obligă.

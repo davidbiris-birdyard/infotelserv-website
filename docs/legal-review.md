@@ -23,6 +23,8 @@ every stored request had consent, and its `created_at` is when it was given.
 - The IP address is stored only as a salted hash (`IpHasher`), kept in memory for rate limiting for 10
   minutes (`QuoteRateLimiter`), and sent to Cloudflare for the spam check (`TurnstileClient`).
 - Requests are emailed through Resend to a Yahoo and a Gmail inbox.
+- The site and database run on a Hetzner cloud server in Helsinki. Hetzner says data at its EU locations
+  is stored and processed only in the EU. Nightly database copies stay on that server for 7 days.
 
 ## Questions for the lawyer
 

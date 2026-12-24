@@ -19,10 +19,10 @@ export interface Photo {
 }
 
 export const company = {
-  legalName: '[DENUMIRE JURIDICĂ]',
-  cui: '[CUI]',
-  tradeRegister: '[NR. REGISTRUL COMERȚULUI]',
-  address: '[ADRESĂ, ORAȘ, JUDEȚ]',
+  legalName: 'INFOTEL SERV S.R.L.',
+  cui: '49308446',
+  tradeRegister: 'J31/687/2023',
+  address: 'Sat Măeriște nr. 259, comuna Măeriște, județul Sălaj, 457235',
   facebook: 'https://www.facebook.com',
   // "Te sunăm în ... ca să stabilim vizita."
   responseTime: '[TERMEN DE RĂSPUNS]',

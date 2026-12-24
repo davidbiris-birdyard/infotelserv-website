@@ -6,13 +6,12 @@ What is still missing before the site can go live.
 
 | What | Where it goes |
 |---|---|
-| Legal name, CUI, Trade Register number, address, share capital | `company` in `src/data/site.ts`, and `src/pages/confidentialitate.md` and `informatii-legale.md` |
+| Share capital (the other company details are filled in, from the tax authority's register) | `src/pages/informatii-legale.md` |
 | Response time, for "Te sunăm în […]" | `responseTime` in `src/data/site.ts` |
 | Real projects: name, town, year, photo, and the client's permission | `projects` in `src/data/site.ts` |
 | Real reviews, and the clients' permission | `reviews` in `src/data/site.ts` |
 | Photos for the "Companii" and "Rezidențial" cards | `src/components/Services.astro` |
 | Facebook page address (it currently opens facebook.com itself) | `facebook` in `src/data/site.ts` |
-| Confirmation of "20+ ani", "400+ lucrări" and "100% lucrări cu garanție" | `src/components/Hero.astro` |
 
 When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚa-zăâîșț. ,:]+\]" -- infotel-serv-website/src/data infotel-serv-website/src/pages/*.md`
 
@@ -43,5 +42,6 @@ The production setup is ready (`deploy/`, see the README) and tested on every pu
   real request and check that it arrives in both inboxes. At launch, change it to `ROBOTS=all` in `.env`
   and deploy again.
 - An uptime check that alerts someone.
-- Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
-  log leaves out visitors' addresses; the provider's own logs still need checking.
+- The privacy policy still asks whether Hetzner itself keeps visitors' IP addresses, and for how long:
+  its data privacy FAQ doesn't say for cloud servers. Our own setup keeps no access log, and its error
+  log leaves out visitors' addresses.
