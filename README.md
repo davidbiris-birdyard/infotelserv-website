@@ -4,7 +4,7 @@
 |---|---|
 | `infotel-serv-website/` | The website: Astro, static pages |
 | `backend/` | The quote form's API: Spring Boot, Java 21, Postgres |
-| `deploy/compose.dev.yaml` | Postgres for local development |
+| `deploy/` | Local database, and the production setup with its test |
 | `docs/` | What's needed before launch, legal review list, accessibility results |
 | `prototype/` | The original design. The reference for the look: don't edit it |
 
@@ -58,3 +58,29 @@ cd infotel-serv-website; $env:PUBLIC_TURNSTILE_SITE_KEY='<site key>'; npm run bu
 The backend tests need Docker running. The website build refuses to run without a Turnstile site
 key, so the form can't be published unprotected. The backend's production settings are listed at the
 top of `backend/src/main/resources/application.yaml`; it refuses to start if one is missing.
+
+GitHub runs the backend tests and the production setup's test on every push to main and
+every pull request (`.github/workflows/ci.yml`). Dependabot proposes updates weekly.
+
+## Production
+
+`deploy/compose.prod.yaml` runs two containers: Caddy, which serves the site over HTTPS and forwards
+`/api` to the backend, and the backend itself. Only Caddy is reachable from outside. The database is
+separate: `DB_URL` points to it.
+
+On a server with Docker, with DNS already pointing to it:
+
+```bash
+cp deploy/.env.example deploy/.env    # then fill it in
+chmod 600 deploy/.env
+docker compose --env-file deploy/.env -f deploy/compose.prod.yaml up -d --build
+```
+
+The last command also updates a running site after `git pull`. Caddy gets and renews the HTTPS
+certificate by itself.
+
+To test the same setup on your own machine, with a throwaway database and test keys (Git Bash):
+
+```bash
+bash deploy/smoke-test.sh
+```

@@ -13,26 +13,35 @@ What is still missing before the site can go live.
 | Photos for the "Companii" and "Rezidențial" cards | `src/components/Services.astro` |
 | Facebook page address (it currently opens facebook.com itself) | `facebook` in `src/data/site.ts` |
 | Confirmation of "20+ ani", "400+ lucrări" and "100% lucrări cu garanție" | `src/components/Hero.astro` |
-| The domain | `site` in `astro.config.mjs` |
+| The domain | `SITE_DOMAIN` in `deploy/.env` on the server |
 
 When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚa-zăâîșț. ,:]+\]" -- infotel-serv-website/src/data infotel-serv-website/src/pages/*.md`
 
 ## Accounts and settings
 
-- **Cloudflare Turnstile**, for the domain: site key as `PUBLIC_TURNSTILE_SITE_KEY` when building the
-  site, secret as `TURNSTILE_SECRET` on the backend.
-- **Resend**, with the domain verified (SPF, DKIM, DMARC): `RESEND_API_KEY` and `CONTACT_FROM`.
+All of these go into `deploy/.env` on the server; `deploy/.env.example` explains each one.
+
+- **Cloudflare Turnstile**, for the domain: site key and secret.
+- **Resend**, with the domain verified (SPF, DKIM, DMARC): API key and sender address.
 - **Who gets the requests**: `CONTACT_NOTIFY_TO=ihosd@yahoo.com,iarinaihos@gmail.com`
-- **Database and salt**: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `CONTACT_IP_SALT`.
+- **Database** address, user and password, and a random `CONTACT_IP_SALT`.
 
 ## Legal
 
 - A lawyer reviews the texts in `docs/legal-review.md`.
 - Data processing agreements with Cloudflare, Resend and the hosting provider.
 
-## Hosting (not built yet)
+## Hosting
 
-- An EU server with a reverse proxy that serves `dist/`, forwards `/api` to port 8080, sets
-  `X-Forwarded-For`, serves `404.html` with a 404 status, and adds HTTPS and security headers.
-  Port 8081 stays private.
-- Database backups kept for at most 30 days, as the privacy policy says.
+The production setup is ready (`deploy/`, see the README) and tested on every push. Still to do, once
+a provider is chosen:
+
+- An EU server with Docker, open to the internet on ports 80 and 443 only, plus SSH with keys only
+  and automatic security updates.
+- A Postgres database that the internet can't reach, with TLS, and backups kept for at most 30 days,
+  as the privacy policy says.
+- DNS for the domain and for `www`, pointing to the server (A, and AAAA if it has IPv6).
+- A first run that search engines can't see, then one real request that arrives in both inboxes.
+- An uptime check that alerts someone.
+- Then update the privacy policy's hosting placeholders. The setup keeps no access log, and its error
+  log leaves out visitors' addresses; the provider's own logs still need checking.

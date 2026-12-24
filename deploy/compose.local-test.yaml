@@ -1,0 +1,31 @@
+# Added on top of compose.prod.yaml by deploy/smoke-test.sh: the same containers, with a throwaway
+# database, Cloudflare's test keys, logged emails, and ports only this machine can reach.
+name: infotel-serv-test
+
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:4380:80"
+      - "127.0.0.1:4343:443"
+
+  backend:
+    environment:
+      RESEND_ENABLED: "false"
+      TURNSTILE_ALLOWTESTSECRET: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: site
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+    networks: [app]
+    tmpfs: [/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U site -d site"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

@@ -1,0 +1,78 @@
+# The production setup: the website (Caddy) and the backend. Run on the server with
+#
+#   docker compose --env-file deploy/.env -f deploy/compose.prod.yaml up -d --build
+#
+# deploy/.env.example lists the settings. If a required one is missing, nothing starts.
+# The database is not part of it: DB_URL points to it.
+name: infotel-serv
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  web:
+    build:
+      context: ../infotel-serv-website
+      args:
+        SITE_URL: "https://${SITE_DOMAIN:?set it in deploy/.env}"
+        PUBLIC_TURNSTILE_SITE_KEY: "${PUBLIC_TURNSTILE_SITE_KEY:?set it in deploy/.env}"
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN}"
+      SITE_SCHEME: "${SITE_SCHEME:-}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"       # HTTP/3
+    volumes:
+      - caddy_data:/data    # certificates: keep it between deployments
+      - caddy_config:/config
+    networks: [edge, app]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+  backend:
+    build:
+      context: ../backend
+    environment:
+      DB_URL: "${DB_URL:?set it in deploy/.env}"
+      DB_USER: "${DB_USER:?set it in deploy/.env}"
+      DB_PASSWORD: "${DB_PASSWORD:?set it in deploy/.env}"
+      TURNSTILE_SECRET: "${TURNSTILE_SECRET:?set it in deploy/.env}"
+      CONTACT_IP_SALT: "${CONTACT_IP_SALT:?set it in deploy/.env}"
+      CONTACT_FROM: "${CONTACT_FROM:?set it in deploy/.env}"
+      CONTACT_NOTIFY_TO: "${CONTACT_NOTIFY_TO:?set it in deploy/.env}"
+      RESEND_API_KEY: "${RESEND_API_KEY:?set it in deploy/.env}"
+    # No published ports: only Caddy reaches 8080, and 8081 (health) stays inside the container.
+    networks: [app]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8081/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+      start_interval: 2s
+    logging: *logging
+
+networks:
+  # IPv6 lets Caddy see IPv6 visitors' own addresses. Without it they all appear as Docker's
+  # gateway and would share one rate limit.
+  edge:
+    enable_ipv6: true
+  app:
+
+volumes:
+  caddy_data:
+  caddy_config:

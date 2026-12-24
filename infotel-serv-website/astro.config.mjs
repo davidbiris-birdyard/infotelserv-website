@@ -9,11 +9,13 @@ const backend = process.env.BACKEND_URL ?? 'http://localhost:8090';
 const proxy = { '/api': { target: backend, changeOrigin: true } };
 
 export default defineConfig({
-  // TODO before launch: the real domain. Used for canonical links, the sitemap and robots.txt.
-  // ".example" is a reserved name that nobody can own (docs/before-launch.md).
-  site: 'https://infotelserv.example',
+  // Public address, used for canonical links, the sitemap and robots.txt. The production build
+  // gets it from SITE_DOMAIN in deploy/.env. ".example" is a reserved name that nobody can own.
+  site: process.env.SITE_URL ?? 'https://infotelserv.example',
   vite: {
     server: { proxy },
     preview: { proxy },
+    // Never inline scripts into the pages: the Content-Security-Policy (Caddyfile) blocks them.
+    build: { assetsInlineLimit: 0 },
   },
 });
