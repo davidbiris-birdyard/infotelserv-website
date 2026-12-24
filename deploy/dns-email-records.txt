@@ -1,0 +1,11 @@
+; Email DNS records for infotelserv.ro, from Resend, plus DMARC. All of them are public.
+;
+; To add them: Cloudflare > infotelserv.ro > DNS > Records > Import and Export > Import.
+; Leave "Proxy imported DNS records" off.
+$ORIGIN infotelserv.ro.
+$TTL 300
+resend._domainkey.mail IN TXT "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDQmB2AD01jc0hsMPs3HZD1vk8Zvcj0W+oSl4TqJEUa1DnD/Km9YchkaPeBF12bgVKSNIwnErSJqtucMmXrh5fDt1PVfWKOvoIklM7Isf5rDpyZ3Emv7/OcClOIX9ItlSbznH74TE2ghB7DFUNDpj/Pxc9s9AelBvEvpB4wHOk3CwIDAQAB"
+send.mail IN MX 10 feedback-smtp.eu-west-1.amazonses.com.
+send.mail IN TXT "v=spf1 include:amazonses.com ~all"
+rsend.mail IN CNAME send.forge.rmta.net.
+_dmarc IN TXT "v=DMARC1; p=none;"
