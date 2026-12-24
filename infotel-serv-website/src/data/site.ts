@@ -25,7 +25,7 @@ export const company = {
   address: 'Sat Măeriște nr. 259, comuna Măeriște, județul Sălaj, 457235',
   facebook: 'https://www.facebook.com/profile.php?id=61595479154037',
   // "Te sunăm în ... ca să stabilim vizita."
-  responseTime: 'maxim 2 zile lucrătoare',
+  responseTime: 'maximum 2 zile lucrătoare',
 };
 
 export { contacts };
