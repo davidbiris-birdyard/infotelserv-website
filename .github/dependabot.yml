@@ -13,6 +13,12 @@ updates:
     directories: [/infotel-serv-website, /backend]
     schedule: { interval: weekly }
     groups: { images: { patterns: ["*"] } }
+    # New major versions of Java and Node are changed by hand, together with pom.xml and ci.yml.
+    ignore:
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker-compose
     directory: /deploy
     schedule: { interval: weekly }
