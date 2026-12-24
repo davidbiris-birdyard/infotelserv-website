@@ -7,11 +7,9 @@ What is still missing before the site can go live.
 | What | Where it goes |
 |---|---|
 | Share capital (the other company details are filled in, from the tax authority's register) | `src/pages/informatii-legale.md` |
-| Response time, for "Te sunăm în […]" | `responseTime` in `src/data/site.ts` |
 | Real projects: name, town, year, photo, and the client's permission | `projects` in `src/data/site.ts` |
 | Real reviews, and the clients' permission | `reviews` in `src/data/site.ts` |
 | Photos for the "Companii" and "Rezidențial" cards | `src/components/Services.astro` |
-| Facebook page address (it currently opens facebook.com itself) | `facebook` in `src/data/site.ts` |
 
 When no placeholder is left, this finds nothing: `git grep -nE "\[[A-ZĂÂÎȘȚa-zăâîșț. ,:]+\]" -- infotel-serv-website/src/data infotel-serv-website/src/pages/*.md`
 

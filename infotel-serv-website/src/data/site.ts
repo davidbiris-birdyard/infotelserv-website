@@ -23,9 +23,9 @@ export const company = {
   cui: '49308446',
   tradeRegister: 'J31/687/2023',
   address: 'Sat Măeriște nr. 259, comuna Măeriște, județul Sălaj, 457235',
-  facebook: 'https://www.facebook.com',
+  facebook: 'https://www.facebook.com/profile.php?id=61595479154037',
   // "Te sunăm în ... ca să stabilim vizita."
-  responseTime: '[TERMEN DE RĂSPUNS]',
+  responseTime: 'maxim 2 zile lucrătoare',
 };
 
 export { contacts };
